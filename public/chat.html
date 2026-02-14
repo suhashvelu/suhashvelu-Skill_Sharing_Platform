@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skill-Share Chat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #007bff;
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-icon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    /* Chat Box */
+    .chat-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .chat-box {
+      height: 400px;
+      padding: 1rem;
+      overflow-y: auto;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .chat-message {
+      margin-bottom: 10px;
+    }
+
+    .chat-message.me {
+      text-align: right;
+    }
+
+    .chat-message .msg {
+      display: inline-block;
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 60%;
+    }
+
+    .chat-message.me .msg {
+      background-color: #d1e7ff;
+      color: #000;
+    }
+
+    .chat-message.other .msg {
+      background-color: #f1f1f1;
+      color: #333;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+    }
+    header {
+        background-color: #007bff;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+    
+    nav {
+        display: flex;
+        gap: 20px;
+    }
+    
+    nav a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background 0.3s ease-in-out;
+    }
+    
+    nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">SkillShare Hub</div>
+    <nav>
+
+        <a href="index.html">Home</a>
+        <a href="explore.html" class="active">Explore</a>
+        <a href="chat.html">Chat</a>
+        <a href="signup.html">Sign Up</a>
+        <div class="chat-icon" onclick="openChat()">
+            💬
+<span id="notificationBadge" class="badge" style="display: none;">0</span>
+</div>
+</div>
+    </nav>
+  </header>
+
+  <!-- Chat Section -->
+  <div class="chat-container" id="chatContainer" style="display: none;">
+    <div class="chat-header">Skill-Share Chat</div>
+    <div class="chat-box" id="chat-box">
+      <!-- Messages appear here -->
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+      <button onclick="navigateTo('chat.html')">Close</button>
+
+      <script>
+        function navigateTo(page) {
+          window.location.href = page;
+        }
+      </script>
+      
+    </div>
+  </div>
+  <div style="border: 1px solid #007bff; border-radius: 10px; padding: 15px; margin: 10px 0; background-color: #f5faff;">
+    <h5 style="color: #007bff;">Skill Offering: Learn Python Basics 🐍</h5>
+    <p><strong>Posted by:</strong> Riya Sharma<br/>
+       <strong>Email:</strong> <a href="mailto:riya.skills@example.com">riya.skills@example.com</a></p>
+    <p><strong>Description:</strong><br/>
+       Hey everyone! 👋 I'm offering a beginner-friendly Python session. We'll go through the basics like variables, loops, functions, and simple projects. This is great for anyone just starting out or looking to strengthen their foundations. I’ll also provide practice exercises and resources! Let's build some cool stuff together 💻🔥
+    </p>
+  </div>
+  
+<!-- Card 1 -->
+<div style="border: 1px solid #28a745; border-radius: 10px; padding: 15px; margin: 10px 0; background-color: #f6fff6;">
+    <h5 style="color: #28a745;">Skill Request: Learn Photoshop Basics 🎨</h5>
+    <p><strong>Posted by:</strong> Ankit Verma<br/>
+       <strong>Email:</strong> <a href="mailto:ankit.designs@example.com">ankit.designs@example.com</a></p>
+    <p><strong>Description:</strong><br/>
+       I’m looking for someone who can teach me the basics of Adobe Photoshop—editing images, using layers, tools like lasso, and working on posters. If you're experienced in design, I’d love to learn from you!
+    </p>
+  </div>
+  
+  <!-- Card 2 -->
+  <div style="border: 1px solid #007bff; border-radius: 10px; padding: 15px; margin: 10px 0; background-color: #f0f8ff;">
+    <h5 style="color: #007bff;">Skill Offer: Teach Python Programming </h5>
+    <p><strong>Posted by:</strong> Priya Ramesh<br/>
+       <strong>Email:</strong> <a href="mailto:priya.code@example.com">priya.code@example.com</a></p>
+    <p><strong>Description:</strong><br/>
+       I’m offering weekly sessions on Python basics for beginners. We’ll cover syntax, data types, loops, functions, and basic project building. Let’s code together and level up!
+    </p>
+  </div>
+  
+  <!-- Card 3 -->
+  <div style="border: 1px solid #28a745; border-radius: 10px; padding: 15px; margin: 10px 0; background-color: #fff5f5;">
+    <h5 style="color: #28a745;">Skill Request: Improve Public Speaking 🎤</h5>
+    <p><strong>Posted by:</strong> Rohit Nair<br/>
+       <strong>Email:</strong> <a href="mailto:rohit.nair@example.com">rohit.nair@example.com</a></p>
+    <p><strong>Description:</strong><br/>
+       I struggle with stage fear and want to enhance my public speaking skills for presentations and interviews. If you're confident in this area, I’d appreciate your mentorship!
+    </p>
+  </div>
+  
+  <!-- Card 4 -->
+  <div style="border: 1px solid #6f42c1; border-radius: 10px; padding: 15px; margin: 10px 0; background-color: #f9f5ff;">
+    <h5 style="color: #6f42c1;">Skill Offer: Music Production Basics 🎧</h5>
+    <p><strong>Posted by:</strong> Aarav Mehta<br/>
+       <strong>Email:</strong> <a href="mailto:aarav.beats@example.com">aarav.beats@example.com</a></p>
+    <p><strong>Description:</strong><br/>
+       If you're curious about creating beats or producing tracks, I can help you get started with FL Studio and basic music production. Let’s make music together!
+    </p>
+  </div>
+  
+  <!-- Card 5 -->
+  <div style="border: 1px solid #fd7e14; border-radius: 10px; padding: 15px; margin: 10px 0; background-color: #fffaf5;">
+    <h5 style="color: #fd7e14;">Skill Request: Learn Basic Video Editing 🎬</h5>
+    <p><strong>Posted by:</strong> Meena Kapoor<br/>
+       <strong>Email:</strong> <a href="mailto:meena.videos@example.com">meena.videos@example.com</a></p>
+    <p><strong>Description:</strong><br/>
+       I’m working on a college vlog and need help learning how to cut, transition, and add music/text in videos using tools like Filmora or Premiere Pro. Would love to connect!
+    </p>
+  </div>
+  
+  
+  <script>
+    let unreadCount = 0;
+    const badge = document.getElementById("notificationBadge");
+    const chatBox = document.getElementById("chat-box");
+    const chatContainer = document.getElementById("chatContainer");
+
+    function sendMessage() {
+      const input = document.getElementById("messageInput");
+      const message = input.value.trim();
+      if (message !== "") {
+        appendMessage("me", message);
+        input.value = "";
+
+        // Simulate reply after 2 seconds
+        setTimeout(() => {
+          simulateReply("Sounds great! I can help you learn.");
+        }, 2000);
+      }
+    }
+
+    function appendMessage(sender, msg) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `chat-message ${sender}`;
+      msgDiv.innerHTML = `<div class="msg">${msg}</div>`;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function simulateReply(msg) {
+      appendMessage("other", msg);
+
+      // If chat is hidden, increase unread count
+      if (chatContainer.style.display === "none") {
+        unreadCount++;
+        badge.innerText = unreadCount;
+        badge.style.display = "inline-block";
+      }
+    }
+
+    function openChat() {
+      chatContainer.style.display = "block";
+      unreadCount = 0;
+      badge.style.display = "none";
+    }
+
+    // Example: simulate random messages every 10 sec
+    setInterval(() => {
+      simulateReply("Hey! Don't forget to check our new sessions.");
+    }, 10000);
+  </script>
+
+</body>
+</html>

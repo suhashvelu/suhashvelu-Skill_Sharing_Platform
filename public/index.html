@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill-Sharing Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Skill-Share Hub</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Share & Learn Skills with Peers</h2>
+        <p>Join a community of learners and mentors. Offer a skill or enroll in sessions to enhance your expertise!</p>
+        <button id="exploreBtn">Explore Sessions</button>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+            <a href="signup.html" style="text-decoration: none;">
+                <div class="feature-card" style="border: 3px solid #007bff; background: white;">
+                  <h4 >User Authentication & Profile</h4>
+                  <p style="color: rgb(46, 44, 44)">Create your profile and securely log in to start sharing or learning new skills.</p>
+                </div>
+              </a>     
+        
+       
+
+        <div class="feature-card" onclick="navigateTo('postskill.html')">
+            <h3>📝 Post a Skill</h3>
+            <p style="color: rgb(46, 44, 44)">Offer or request skills like coding, design, or music.</p>
+        </div>
+        
+
+        <div class="feature-card" onclick="navigateTo('chat.html')">
+            <h3>💬 Chat Feature</h3 >
+            <p style="color: rgb(46, 44, 44)">Communicate with mentors and students in real-time.</p>
+        </div>
+        <div class="feature-card" onclick="navigateTo('reviews.html')" >
+            <h3>🔗 Reviews </h3>
+            <p style="color: rgb(46, 44, 44)">Build trust with users and know abouts us and services.</p>
+        </div>
+    </section>
+    <script src="script1.js"></script>
+    <!-- Footer -->
+  <footer class="bg-primary text-white mt-5 pt-4 pb-2">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-4">
+          <h5>About Skill-Share Hub</h5>
+          <p>Skill-Share Hub is a student-driven platform that enables sharing knowledge through live sessions and mentoring. Whether you want to teach or learn, this is your place.</p>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5>Contact Us</h5>
+          <p>Email: skillsharehub@support.com</p>
+          <p>Phone: +91 98765 43210</p>
+          <p>Location: Perundurai, India</p>
+        </div>
+      </div>
+
+      <hr class="bg-white" />
+
+      <p class="text-center mb-0">&copy; 2025 Skill-Share Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+</body>
+</html>
